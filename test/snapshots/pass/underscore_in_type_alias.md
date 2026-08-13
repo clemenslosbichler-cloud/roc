@@ -31,136 +31,109 @@ UNDERSCORE IN TYPE ALIAS - underscore_in_type_alias.md:11:15:11:15
 UNDERSCORE IN TYPE ALIAS - underscore_in_type_alias.md:1:1:1:1
 UNDERSCORE IN TYPE ALIAS - underscore_in_type_alias.md:13:18:13:18
 # PROBLEMS
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  MyType : _                                                                │
- │  ‾                                                                         │
- └─────────────────────────────────────────── underscore_in_type_alias.md:1:1 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  MyType : _                                                                │
- │  ‾                                                                         │
- └─────────────────────────────────────────── underscore_in_type_alias.md:1:1 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  ComplexType := List(_)                                                    │
- │                      ‾                                                     │
- └────────────────────────────────────────── underscore_in_type_alias.md:5:21 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  ComplexType := List(_)                                                    │
- │                 ‾‾‾‾                                                       │
- └────────────────────────────────────────── underscore_in_type_alias.md:5:16 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  MyType : _                                                                │
- │  ‾                                                                         │
- └─────────────────────────────────────────── underscore_in_type_alias.md:1:1 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  MyType : _                                                                │
- │  ‾                                                                         │
- └─────────────────────────────────────────── underscore_in_type_alias.md:1:1 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  MyType : _                                                                │
- │  ‾                                                                         │
- └─────────────────────────────────────────── underscore_in_type_alias.md:1:1 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  TupleType := (_, U32, _)                                                  │
- │                ‾                                                           │
- └───────────────────────────────────────── underscore_in_type_alias.md:11:15 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  MyType : _                                                                │
- │  ‾                                                                         │
- └─────────────────────────────────────────── underscore_in_type_alias.md:1:1 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
-
-┌──────────────────────────┐
-│ UNDERSCORE IN TYPE ALIAS ├─ Underscores are not allowed in type alias ──────┐
-└┬─────────────────────────┘  declarations.                                   │
- │                                                                            │
- │  TagType := [Some(_), None]                                                │
- │                   ‾                                                        │
- └───────────────────────────────────────── underscore_in_type_alias.md:13:18 ┘
-
-    Underscores in type annotations mean "I don't care about this type", which
-    doesn't make sense when declaring a type. If you need a placeholder type
-    variable, use a named type variable like `a` instead.
-
+~~~clojure
+(reports
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 1 1) (end 1 1))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 1 1) (end 1 1) (annotation error) (line-text "MyType : _"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 1 1) (end 1 1))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 1 1) (end 1 1) (annotation error) (line-text "MyType : _"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 5 21) (end 5 21))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 5 21) (end 5 21) (annotation error) (line-text "ComplexType := List(_)"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 5 16) (end 5 20))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 5 16) (end 5 20) (annotation error) (line-text "ComplexType := List(_)"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 1 1) (end 1 1))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 1 1) (end 1 1) (annotation error) (line-text "MyType : _"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 1 1) (end 1 1))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 1 1) (end 1 1) (annotation error) (line-text "MyType : _"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 1 1) (end 1 1))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 1 1) (end 1 1) (annotation error) (line-text "MyType : _"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 11 15) (end 11 15))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 11 15) (end 11 15) (annotation error) (line-text "TupleType := (_, U32, _)"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 1 1) (end 1 1))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 1 1) (end 1 1) (annotation error) (line-text "MyType : _"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead.")))
+	(report
+		(severity runtime_error)
+		(title "Underscore In Type Alias")
+		(region (start 13 18) (end 13 18))
+		(headline
+			(reflow "Underscores are not allowed in type alias declarations."))
+		(document
+			(source-region (file "underscore_in_type_alias.md") (start 13 18) (end 13 18) (annotation error) (line-text "TagType := [Some(_), None]"))
+			(line-break)
+			(reflow "Underscores in type annotations mean \"I don't care about this type\", which doesn't make sense when declaring a type. If you need a placeholder type variable, use a named type variable like `a` instead."))))
+~~~
 # TOKENS
 ~~~zig
 UpperIdent,OpColon,Underscore,

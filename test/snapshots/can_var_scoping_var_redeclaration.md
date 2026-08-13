@@ -18,21 +18,25 @@ result = redeclareTest({})
 # EXPECTED
 DUPLICATE DEFINITION - can_var_scoping_var_redeclaration.md:4:2:4:13
 # PROBLEMS
-
-┌──────────────────────┐
-│ DUPLICATE DEFINITION ├─ The name `x_` is being redeclared here. ────────────┐
-└┬─────────────────────┘                                                      │
- │                                                                            │
- │  var x_ = 10 # Redeclare var - should warn but proceed                     │
- │  ‾‾‾‾‾‾‾‾‾‾‾                                                               │
- └────────────────────────────────── can_var_scoping_var_redeclaration.md:4:2 ┘
-
-    In this scope, `x_` was already defined here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    3 │   var x_ = 5                                                          │
-      │   ‾‾‾‾‾‾‾‾‾‾                                                          │
-      └───────────────────────────── can_var_scoping_var_redeclaration.md:3:2 ┘
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Duplicate Definition")
+		(region (start 4 2) (end 4 13))
+		(headline
+			(reflow "The name ")
+			(annotated symbol-unqualified "x_")
+			(reflow " is being redeclared here."))
+		(document
+			(source-region (file "can_var_scoping_var_redeclaration.md") (start 4 2) (end 4 13) (annotation error) (line-text "\tvar x_ = 10 # Redeclare var - should warn but proceed"))
+			(line-break)
+			(reflow "In this scope, ")
+			(annotated symbol-unqualified "x_")
+			(reflow " was already defined here:")
+			(line-break)
+			(source-region (file "can_var_scoping_var_redeclaration.md") (start 3 2) (end 3 12) (annotation dim) (line-text "\tvar x_ = 5")))))
+~~~
 # TOKENS
 ~~~zig
 LowerIdent,OpAssign,OpBar,Underscore,OpBar,OpenCurly,

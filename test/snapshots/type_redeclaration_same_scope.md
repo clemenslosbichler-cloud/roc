@@ -12,23 +12,27 @@ Maybe(a) : [Ok(a), Err]
 # EXPECTED
 TYPE REDECLARED - type_redeclaration_same_scope.md:3:1:3:24
 # PROBLEMS
-
-┌─────────────────┐
-│ TYPE REDECLARED ├─ The type `Maybe` is being redeclared. ───────────────────┐
-└┬────────────────┘                                                           │
- │                                                                            │
- │  Maybe(a) : [Ok(a), Err]                                                   │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                                   │
- └────────────────────────────────────── type_redeclaration_same_scope.md:3:1 ┘
-
-    The redeclaration is here:
-
-    But Maybe was already declared here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    1 │  Maybe(a) : [Some(a), None]                                           │
-      │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                           │
-      └───────────────────────────────── type_redeclaration_same_scope.md:1:1 ┘
-
+~~~clojure
+(reports
+	(report
+		(severity runtime_error)
+		(title "Type Redeclared")
+		(region (start 3 1) (end 3 24))
+		(headline
+			(reflow "The type ")
+			(annotated code "Maybe")
+			(reflow " is being redeclared."))
+		(document
+			(reflow "The redeclaration is here:")
+			(line-break)
+			(source-region (file "type_redeclaration_same_scope.md") (start 3 1) (end 3 24) (annotation error) (line-text "Maybe(a) : [Ok(a), Err]"))
+			(line-break)
+			(reflow "But ")
+			(annotated type "Maybe")
+			(reflow " was already declared here:")
+			(line-break)
+			(source-region (file "type_redeclaration_same_scope.md") (start 1 1) (end 1 27) (annotation dim) (line-text "Maybe(a) : [Some(a), None]")))))
+~~~
 # TOKENS
 ~~~zig
 UpperIdent,NoSpaceOpenRound,LowerIdent,CloseRound,OpColon,OpenSquare,UpperIdent,NoSpaceOpenRound,LowerIdent,CloseRound,Comma,UpperIdent,CloseSquare,

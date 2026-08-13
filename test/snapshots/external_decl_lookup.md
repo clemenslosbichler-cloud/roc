@@ -21,43 +21,51 @@ DUPLICATE DEFINITION - external_decl_lookup.md:4:1:4:17
 NAME NOT IN SCOPE - external_decl_lookup.md:8:14:8:23
 NAME NOT IN SCOPE - external_decl_lookup.md:9:5:9:17
 # PROBLEMS
-
-┌──────────────────────┐
-│ DUPLICATE DEFINITION ├─ The name `Json` is being redeclared here. ──────────┐
-└┬─────────────────────┘                                                      │
- │                                                                            │
- │  import json.Json                                                          │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                                          │
- └─────────────────────────────────────────────── external_decl_lookup.md:4:1 ┘
-
-    In this scope, `Json` was already defined here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    1 │  app [main!] { pf: platform "../basic-cli/platform.roc" }             │
-      │  ‾                                                                    │
-      └────────────────────────────────────────── external_decl_lookup.md:1:1 ┘
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `utf8` in this scope. ────────────────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  result = Json.utf8("Hello from external mod!")                            │
- │           ‾‾‾‾‾‾‾‾‾                                                        │
- └────────────────────────────────────────────── external_decl_lookup.md:8:14 ┘
-
-    Is it misspelled, or is there an import missing?
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `line!` in this scope. ───────────────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  Stdout.line!(result)                                                      │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾                                                              │
- └─────────────────────────────────────────────── external_decl_lookup.md:9:5 ┘
-
-    Is it misspelled, or is there an import missing?
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Duplicate Definition")
+		(region (start 4 1) (end 4 17))
+		(headline
+			(reflow "The name ")
+			(annotated symbol-unqualified "Json")
+			(reflow " is being redeclared here."))
+		(document
+			(source-region (file "external_decl_lookup.md") (start 4 1) (end 4 17) (annotation error) (line-text "import json.Json"))
+			(line-break)
+			(reflow "In this scope, ")
+			(annotated symbol-unqualified "Json")
+			(reflow " was already defined here:")
+			(line-break)
+			(source-region (file "external_decl_lookup.md") (start 1 1) (end 1 1) (annotation dim) (line-text "app [main!] { pf: platform \"../basic-cli/platform.roc\" }"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 8 14) (end 8 23))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "utf8")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "external_decl_lookup.md") (start 8 14) (end 8 23) (annotation error) (line-text "    result = Json.utf8(\"Hello from external mod!\")"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 9 5) (end 9 17))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "line!")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "external_decl_lookup.md") (start 9 5) (end 9 17) (annotation error) (line-text "    Stdout.line!(result)")))))
+~~~
 # TOKENS
 ~~~zig
 KwApp,OpenSquare,LowerIdent,CloseSquare,OpenCurly,LowerIdent,OpColon,KwPlatform,StringStart,StringPart,StringEnd,CloseCurly,

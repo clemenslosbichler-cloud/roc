@@ -63,199 +63,233 @@ MOD NOT FOUND - can_import_type_annotations.md:24:53:24:59
 MOD NOT FOUND - can_import_type_annotations.md:24:72:24:78
 NAME NOT IN SCOPE - can_import_type_annotations.md:25:40:25:61
 # PROBLEMS
-
-┌──────────────────────┐
-│ DUPLICATE DEFINITION ├─ The name `Json` is being redeclared here. ──────────┐
-└┬─────────────────────┘                                                      │
- │                                                                            │
- │  import json.Json                                                          │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                                          │
- └──────────────────────────────────────── can_import_type_annotations.md:2:1 ┘
-
-    In this scope, `Json` was already defined here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    1 │  import http.Client as Http exposing [Request, Response]              │
-      │  ‾                                                                    │
-      └─────────────────────────────────── can_import_type_annotations.md:1:1 ┘
-
-
-┌─────────────────┐
-│ UNDECLARED TYPE ├─ The type `Request` is not declared in this scope. ───────┐
-└┬────────────────┘                                                           │
- │                                                                            │
- │  processRequest : Request -> Response                                      │
- │                   ‾‾‾‾‾‾‾                                                  │
- └─────────────────────────────────────── can_import_type_annotations.md:5:18 ┘
-
-
-
-┌─────────────────┐
-│ UNDECLARED TYPE ├─ The type `Response` is not declared in this scope. ──────┐
-└┬────────────────┘                                                           │
- │                                                                            │
- │  processRequest : Request -> Response                                      │
- │                              ‾‾‾‾‾‾‾‾                                      │
- └─────────────────────────────────────── can_import_type_annotations.md:5:29 ┘
-
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `defaultResponse` in this scope. ─────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  processRequest = |req| Http.defaultResponse                               │
- │                         ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                               │
- └─────────────────────────────────────── can_import_type_annotations.md:6:24 ┘
-
-    Is it misspelled, or is there an import missing?
-
-
-┌─────────────────┐
-│ UNUSED VARIABLE ├─ Variable `req` is defined here and then never used. ─────┐
-└┬────────────────┘                                                           │
- │                                                                            │
- │  processRequest = |req| Http.defaultResponse                               │
- │                    ‾‾‾                                                     │
- └─────────────────────────────────────── can_import_type_annotations.md:6:19 ┘
-
-    If you don't need this variable, prefix it with an underscore like `_req`
-    to suppress this warning.
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Value` type is declared to be in `json.Json`, ────┐
-└┬─────────────────┘  which does not exist.                                   │
- │                                                                            │
- │  parseJson : Str -> Json.Value                                             │
- │                         ‾‾‾‾‾‾                                             │
- └─────────────────────────────────────── can_import_type_annotations.md:8:24 ┘
-
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `parse` in this scope. ───────────────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  parseJson = |input| Json.parse(input)                                     │
- │                      ‾‾‾‾‾‾‾‾‾‾                                            │
- └─────────────────────────────────────── can_import_type_annotations.md:9:21 ┘
-
-    Is it misspelled, or is there an import missing?
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Request` type is declared to be in ───────────────┐
-└┬─────────────────┘  `http.Client`, which does not exist.                    │
- │                                                                            │
- │  handleApi : Http.Request -> Try(Http.Response, Json.Error)                │
- │                  ‾‾‾‾‾‾‾‾                                                  │
- └────────────────────────────────────── can_import_type_annotations.md:11:17 ┘
-
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Response` type is declared to be in ──────────────┐
-└┬─────────────────┘  `http.Client`, which does not exist.                    │
- │                                                                            │
- │  handleApi : Http.Request -> Try(Http.Response, Json.Error)                │
- │                                      ‾‾‾‾‾‾‾‾‾                             │
- └────────────────────────────────────── can_import_type_annotations.md:11:37 ┘
-
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Error` type is declared to be in `json.Json`, ────┐
-└┬─────────────────┘  which does not exist.                                   │
- │                                                                            │
- │  handleApi : Http.Request -> Try(Http.Response, Json.Error)                │
- │                                                     ‾‾‾‾‾‾                 │
- └────────────────────────────────────── can_import_type_annotations.md:11:52 ┘
-
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `decode` in this scope. ──────────────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  result = Json.decode(request.body)                                        │
- │           ‾‾‾‾‾‾‾‾‾‾‾                                                      │
- └────────────────────────────────────── can_import_type_annotations.md:13:14 ┘
-
-    Is it misspelled, or is there an import missing?
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `success` in this scope. ─────────────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  Ok(data) => Ok(Http.success(data))                                        │
- │                 ‾‾‾‾‾‾‾‾‾‾‾‾                                               │
- └────────────────────────────────────── can_import_type_annotations.md:15:24 ┘
-
-    Is it misspelled, or is there an import missing?
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Config` type is declared to be in `json.Json`, ───┐
-└┬─────────────────┘  which does not exist.                                   │
- │                                                                            │
- │  config : Json.Config                                                      │
- │               ‾‾‾‾‾‾‾                                                      │
- └────────────────────────────────────── can_import_type_annotations.md:20:14 ┘
-
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `defaultConfig` in this scope. ───────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  config = Json.defaultConfig                                               │
- │           ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                               │
- └────────────────────────────────────── can_import_type_annotations.md:21:10 ┘
-
-    Is it misspelled, or is there an import missing?
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Parser.Config` type is declared to be in ─────────┐
-└┬─────────────────┘  `json.Json`, which does not exist.                      │
- │                                                                            │
- │  …n.Parser.Config, Str -> Try(Json.Value, Json.Parser.Error)               │
- │           ‾‾‾‾‾‾‾                                                          │
- └────────────────────────────────────── can_import_type_annotations.md:24:29 ┘
-
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Value` type is declared to be in `json.Json`, ────┐
-└┬─────────────────┘  which does not exist.                                   │
- │                                                                            │
- │  …Try(Json.Value, Json.Parser.Error)                                       │
- │           ‾‾‾‾‾‾                                                           │
- └────────────────────────────────────── can_import_type_annotations.md:24:53 ┘
-
-
-
-┌──────────────────┐
-│ MOD NOT FOUND ├─ This `Parser.Error` type is declared to be in ──────────┐
-└┬─────────────────┘  `json.Json`, which does not exist.                      │
- │                                                                            │
- │  …n.Parser.Error)                                                          │
- │           ‾‾‾‾‾‾                                                           │
- └────────────────────────────────────── can_import_type_annotations.md:24:72 ┘
-
-
-
-┌───────────────────┐
-│ NAME NOT IN SCOPE ├─ Nothing is named `parseWith` in this scope. ───────────┐
-└┬──────────────────┘                                                         │
- │                                                                            │
- │  … input| Json.Parser.parseWith(parserConfig, input)                       │
- │           ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                            │
- └────────────────────────────────────── can_import_type_annotations.md:25:40 ┘
-
-    Is it misspelled, or is there an import missing?
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Duplicate Definition")
+		(region (start 2 1) (end 2 17))
+		(headline
+			(reflow "The name ")
+			(annotated symbol-unqualified "Json")
+			(reflow " is being redeclared here."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 2 1) (end 2 17) (annotation error) (line-text "import json.Json"))
+			(line-break)
+			(reflow "In this scope, ")
+			(annotated symbol-unqualified "Json")
+			(reflow " was already defined here:")
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 1 1) (end 1 1) (annotation dim) (line-text "import http.Client as Http exposing [Request, Response]"))))
+	(report
+		(severity runtime_error)
+		(title "Undeclared Type")
+		(region (start 5 18) (end 5 25))
+		(headline
+			(reflow "The type ")
+			(annotated code "Request")
+			(reflow " is not declared in this scope."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 5 18) (end 5 25) (annotation error) (line-text "processRequest : Request -> Response"))))
+	(report
+		(severity runtime_error)
+		(title "Undeclared Type")
+		(region (start 5 29) (end 5 37))
+		(headline
+			(reflow "The type ")
+			(annotated code "Response")
+			(reflow " is not declared in this scope."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 5 29) (end 5 37) (annotation error) (line-text "processRequest : Request -> Response"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 6 24) (end 6 44))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "defaultResponse")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 6 24) (end 6 44) (annotation error) (line-text "processRequest = |req| Http.defaultResponse"))))
+	(report
+		(severity warning)
+		(title "Unused Variable")
+		(region (start 6 19) (end 6 22))
+		(headline
+			(reflow "Variable ")
+			(annotated symbol-unqualified "req")
+			(reflow " is defined here and then never used."))
+		(document
+			(reflow "If you don't need this variable, prefix it with an underscore like ")
+			(annotated symbol-unqualified "_req")
+			(reflow " to suppress this warning.")
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 6 19) (end 6 22) (annotation error) (line-text "processRequest = |req| Http.defaultResponse"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 8 24) (end 8 30))
+		(headline
+			(text "This ")
+			(annotated code "Value")
+			(reflow " type is declared to be in ")
+			(annotated code "json.Json")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 8 24) (end 8 30) (annotation error) (line-text "parseJson : Str -> Json.Value"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 9 21) (end 9 31))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "parse")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 9 21) (end 9 31) (annotation error) (line-text "parseJson = |input| Json.parse(input)"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 11 17) (end 11 25))
+		(headline
+			(text "This ")
+			(annotated code "Request")
+			(reflow " type is declared to be in ")
+			(annotated code "http.Client")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 11 17) (end 11 25) (annotation error) (line-text "handleApi : Http.Request -> Try(Http.Response, Json.Error)"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 11 37) (end 11 46))
+		(headline
+			(text "This ")
+			(annotated code "Response")
+			(reflow " type is declared to be in ")
+			(annotated code "http.Client")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 11 37) (end 11 46) (annotation error) (line-text "handleApi : Http.Request -> Try(Http.Response, Json.Error)"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 11 52) (end 11 58))
+		(headline
+			(text "This ")
+			(annotated code "Error")
+			(reflow " type is declared to be in ")
+			(annotated code "json.Json")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 11 52) (end 11 58) (annotation error) (line-text "handleApi : Http.Request -> Try(Http.Response, Json.Error)"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 13 14) (end 13 25))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "decode")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 13 14) (end 13 25) (annotation error) (line-text "    result = Json.decode(request.body)"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 15 24) (end 15 36))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "success")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 15 24) (end 15 36) (annotation error) (line-text "        Ok(data) => Ok(Http.success(data))"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 20 14) (end 20 21))
+		(headline
+			(text "This ")
+			(annotated code "Config")
+			(reflow " type is declared to be in ")
+			(annotated code "json.Json")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 20 14) (end 20 21) (annotation error) (line-text "config : Json.Config"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 21 10) (end 21 28))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "defaultConfig")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 21 10) (end 21 28) (annotation error) (line-text "config = Json.defaultConfig"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 24 29) (end 24 36))
+		(headline
+			(text "This ")
+			(annotated code "Parser.Config")
+			(reflow " type is declared to be in ")
+			(annotated code "json.Json")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 24 29) (end 24 36) (annotation error) (line-text "advancedParser : Json.Parser.Config, Str -> Try(Json.Value, Json.Parser.Error)"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 24 53) (end 24 59))
+		(headline
+			(text "This ")
+			(annotated code "Value")
+			(reflow " type is declared to be in ")
+			(annotated code "json.Json")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 24 53) (end 24 59) (annotation error) (line-text "advancedParser : Json.Parser.Config, Str -> Try(Json.Value, Json.Parser.Error)"))))
+	(report
+		(severity runtime_error)
+		(title "Mod Not Found")
+		(region (start 24 72) (end 24 78))
+		(headline
+			(text "This ")
+			(annotated code "Parser.Error")
+			(reflow " type is declared to be in ")
+			(annotated code "json.Json")
+			(reflow ", which does not exist."))
+		(document
+			(source-region (file "can_import_type_annotations.md") (start 24 72) (end 24 78) (annotation error) (line-text "advancedParser : Json.Parser.Config, Str -> Try(Json.Value, Json.Parser.Error)"))))
+	(report
+		(severity runtime_error)
+		(title "Name Not In Scope")
+		(region (start 25 40) (end 25 61))
+		(headline
+			(reflow "Nothing is named ")
+			(annotated symbol-unqualified "parseWith")
+			(reflow " in this scope."))
+		(document
+			(reflow "Is it misspelled, or is there an import missing?")
+			(line-break)
+			(line-break)
+			(source-region (file "can_import_type_annotations.md") (start 25 40) (end 25 61) (annotation error) (line-text "advancedParser = |parserConfig, input| Json.Parser.parseWith(parserConfig, input)")))))
+~~~
 # TOKENS
 ~~~zig
 KwImport,LowerIdent,NoSpaceDotUpperIdent,KwAs,UpperIdent,KwExposing,OpenSquare,UpperIdent,Comma,UpperIdent,CloseSquare,

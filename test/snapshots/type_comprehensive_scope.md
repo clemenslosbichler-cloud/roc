@@ -49,86 +49,104 @@ MUTUALLY RECURSIVE TYPE ALIASES - type_comprehensive_scope.md:16:1:16:48
 TYPE REDECLARED - type_comprehensive_scope.md:22:1:22:13
 UNDECLARED TYPE - type_comprehensive_scope.md:25:11:25:29
 # PROBLEMS
-
-┌───────────────────────┐
-│ BUILTIN TYPE SHADOWED ├─ The type `Try` shadows a builtin type. ────────────┐
-└┬──────────────────────┘                                                     │
- │                                                                            │
- │  Try(ok, err) : [Ok(ok), Err(err)]                                         │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                         │
- └────────────────────────────────────────── type_comprehensive_scope.md:10:1 ┘
-
-    This may make the builtin type inaccessible in this scope.
-
-    The new declaration is here:
-
-
-┌─────────────────────────────────┐
-│ MUTUALLY RECURSIVE TYPE ALIASES ├─ The type alias `Tree` and `Node` form ───┐
-└┬────────────────────────────────┘  a recursive cycle.                       │
- │                                                                            │
- │  Tree(a) : [Branch(Node(a)), Leaf(a)]                                      │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                      │
- └────────────────────────────────────────── type_comprehensive_scope.md:13:1 ┘
-
-    Type aliases are transparent synonyms and cannot be mutually recursive. If
-    you need recursive types, use nominal types (`:=`) instead.
-
-    This type is declared here:
-
-    And it references Node declared here:
-       ┌──────────────────────────────────────────────────────────────────────┐
-    16 │  Node(a) : { value: a, children: List(Tree(a)) }                     │
-       │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                     │
-       └──────────────────────────────────── type_comprehensive_scope.md:16:1 ┘
-
-
-┌─────────────────────────────────┐
-│ MUTUALLY RECURSIVE TYPE ALIASES ├─ The type alias `Node` and `Tree` form ───┐
-└┬────────────────────────────────┘  a recursive cycle.                       │
- │                                                                            │
- │  Node(a) : { value: a, children: List(Tree(a)) }                           │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                           │
- └────────────────────────────────────────── type_comprehensive_scope.md:16:1 ┘
-
-    Type aliases are transparent synonyms and cannot be mutually recursive. If
-    you need recursive types, use nominal types (`:=`) instead.
-
-    This type is declared here:
-
-    And it references Tree declared here:
-       ┌──────────────────────────────────────────────────────────────────────┐
-    13 │  Tree(a) : [Branch(Node(a)), Leaf(a)]                                │
-       │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                │
-       └──────────────────────────────────── type_comprehensive_scope.md:13:1 ┘
-
-
-┌─────────────────┐
-│ TYPE REDECLARED ├─ The type `Person` is being redeclared. ──────────────────┐
-└┬────────────────┘                                                           │
- │                                                                            │
- │  Person : U64                                                              │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾                                                              │
- └────────────────────────────────────────── type_comprehensive_scope.md:22:1 ┘
-
-    The redeclaration is here:
-
-    But Person was already declared here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    7 │  Person : { name: Str, age: U64 }                                     │
-      │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                     │
-      └────────────────────────────────────── type_comprehensive_scope.md:7:1 ┘
-
-
-┌─────────────────┐
-│ UNDECLARED TYPE ├─ The type `SomeUndeclaredType` is not declared in this ───┐
-└┬────────────────┘  scope.                                                   │
- │                                                                            │
- │  BadType : SomeUndeclaredType                                              │
- │            ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                              │
- └───────────────────────────────────────── type_comprehensive_scope.md:25:11 ┘
-
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Builtin Type Shadowed")
+		(region (start 10 1) (end 10 34))
+		(headline
+			(text "The type ")
+			(annotated symbol-unqualified "Try")
+			(text " shadows a builtin type."))
+		(document
+			(reflow "This may make the builtin type inaccessible in this scope.")
+			(line-break)
+			(line-break)
+			(text "The new declaration is here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 10 1) (end 10 34) (annotation warning) (line-text "Try(ok, err) : [Ok(ok), Err(err)]"))))
+	(report
+		(severity runtime_error)
+		(title "Mutually Recursive Type Aliases")
+		(region (start 13 1) (end 13 37))
+		(headline
+			(reflow "The type alias ")
+			(annotated code "Tree")
+			(reflow " and ")
+			(annotated code "Node")
+			(reflow " form a recursive cycle."))
+		(document
+			(reflow "Type aliases are transparent synonyms and cannot be mutually recursive. ")
+			(reflow "If you need recursive types, use nominal types (")
+			(annotated code ":=")
+			(reflow ") instead.")
+			(line-break)
+			(line-break)
+			(reflow "This type is declared here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 13 1) (end 13 37) (annotation error) (line-text "Tree(a) : [Branch(Node(a)), Leaf(a)]"))
+			(line-break)
+			(reflow "And it references ")
+			(annotated type "Node")
+			(reflow " declared here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 16 1) (end 16 48) (annotation dim) (line-text "Node(a) : { value: a, children: List(Tree(a)) }"))))
+	(report
+		(severity runtime_error)
+		(title "Mutually Recursive Type Aliases")
+		(region (start 16 1) (end 16 48))
+		(headline
+			(reflow "The type alias ")
+			(annotated code "Node")
+			(reflow " and ")
+			(annotated code "Tree")
+			(reflow " form a recursive cycle."))
+		(document
+			(reflow "Type aliases are transparent synonyms and cannot be mutually recursive. ")
+			(reflow "If you need recursive types, use nominal types (")
+			(annotated code ":=")
+			(reflow ") instead.")
+			(line-break)
+			(line-break)
+			(reflow "This type is declared here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 16 1) (end 16 48) (annotation error) (line-text "Node(a) : { value: a, children: List(Tree(a)) }"))
+			(line-break)
+			(reflow "And it references ")
+			(annotated type "Tree")
+			(reflow " declared here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 13 1) (end 13 37) (annotation dim) (line-text "Tree(a) : [Branch(Node(a)), Leaf(a)]"))))
+	(report
+		(severity runtime_error)
+		(title "Type Redeclared")
+		(region (start 22 1) (end 22 13))
+		(headline
+			(reflow "The type ")
+			(annotated code "Person")
+			(reflow " is being redeclared."))
+		(document
+			(reflow "The redeclaration is here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 22 1) (end 22 13) (annotation error) (line-text "Person : U64"))
+			(line-break)
+			(reflow "But ")
+			(annotated type "Person")
+			(reflow " was already declared here:")
+			(line-break)
+			(source-region (file "type_comprehensive_scope.md") (start 7 1) (end 7 33) (annotation dim) (line-text "Person : { name: Str, age: U64 }"))))
+	(report
+		(severity runtime_error)
+		(title "Undeclared Type")
+		(region (start 25 11) (end 25 29))
+		(headline
+			(reflow "The type ")
+			(annotated code "SomeUndeclaredType")
+			(reflow " is not declared in this scope."))
+		(document
+			(source-region (file "type_comprehensive_scope.md") (start 25 11) (end 25 29) (annotation error) (line-text "BadType : SomeUndeclaredType")))))
+~~~
 # TOKENS
 ~~~zig
 UpperIdent,OpColon,UpperIdent,

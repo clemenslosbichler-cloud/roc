@@ -10,17 +10,23 @@ if x > 5 "big" else "small"
 # EXPECTED
 UNCONDITIONAL CONDITION - if_expression.md:1:4:1:9
 # PROBLEMS
-
-┌─────────────────────────┐
-│ UNCONDITIONAL CONDITION ├─ This if condition is known at compile time, so ──┐
-└┬────────────────────────┘  this conditional will always make the same       │
- │                           choice.                                          │
- │                                                                            │
- │  if x > 5 "big" else "small"                                               │
- │     ‾‾‾‾‾                                                                  │
- └────────────────────────────────────────────────────── if_expression.md:1:4 ┘
-
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Unconditional Condition")
+		(region (start 1 4) (end 1 9))
+		(headline
+			(reflow "This")
+			(reflow " ")
+			(reflow "if condition")
+			(reflow " ")
+			(reflow "is known at compile time, so")
+			(reflow " ")
+			(reflow "this conditional will always make the same choice."))
+		(document
+			(source-region (file "if_expression.md") (start 1 4) (end 1 9) (annotation warning) (line-text "if x > 5 \"big\" else \"small\"")))))
+~~~
 # TOKENS
 ~~~zig
 KwIf,LowerIdent,OpGreaterThan,Int,StringStart,StringPart,StringEnd,KwElse,StringStart,StringPart,StringEnd,

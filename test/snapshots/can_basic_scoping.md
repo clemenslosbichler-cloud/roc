@@ -23,21 +23,25 @@ outerFunc = |_| {
 # EXPECTED
 DUPLICATE DEFINITION - can_basic_scoping.md:7:5:7:6
 # PROBLEMS
-
-┌──────────────────────┐
-│ DUPLICATE DEFINITION ├─ The name `x` is being redeclared here. ─────────────┐
-└┬─────────────────────┘                                                      │
- │                                                                            │
- │  x = 20  # Should shadow top-level x                                       │
- │  ‾                                                                         │
- └────────────────────────────────────────────────── can_basic_scoping.md:7:5 ┘
-
-    In this scope, `x` was already defined here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    2 │  x = 5                                                                │
-      │  ‾                                                                    │
-      └───────────────────────────────────────────── can_basic_scoping.md:2:1 ┘
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Duplicate Definition")
+		(region (start 7 5) (end 7 6))
+		(headline
+			(reflow "The name ")
+			(annotated symbol-unqualified "x")
+			(reflow " is being redeclared here."))
+		(document
+			(source-region (file "can_basic_scoping.md") (start 7 5) (end 7 6) (annotation error) (line-text "    x = 20  # Should shadow top-level x"))
+			(line-break)
+			(reflow "In this scope, ")
+			(annotated symbol-unqualified "x")
+			(reflow " was already defined here:")
+			(line-break)
+			(source-region (file "can_basic_scoping.md") (start 2 1) (end 2 2) (annotation dim) (line-text "x = 5")))))
+~~~
 # TOKENS
 ~~~zig
 LowerIdent,OpAssign,Int,

@@ -19,31 +19,33 @@ processString : Str -> Str
 EXPOSED BUT NOT DEFINED - platform_str.md:7:16:7:50
 DECLARATION HAS NO VALUE - platform_str.md:9:1:9:27
 # PROBLEMS
-
-┌─────────────────────────┐
-│ EXPOSED BUT NOT DEFINED ├─ The mod header says that `processString` is ──┐
-└┬────────────────────────┘  exposed, but it is not defined anywhere in       │
- │                           this mod.                                     │
- │                                                                            │
- │  provides { "roc_processString": processString }                           │
- │             ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                             │
- └────────────────────────────────────────────────────── platform_str.md:7:16 ┘
-
-    You can fix this by either defining `processString` in this mod, or by
-    removing it from the list of exposed values.
-
-
-┌──────────────────────────┐
-│ DECLARATION HAS NO VALUE ├─ This declaration has a type annotation but no ──┐
-└┬─────────────────────────┘  implementation.                                 │
- │                                                                            │
- │  processString : Str -> Str                                                │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                                │
- └─────────────────────────────────────────────────────── platform_str.md:9:1 ┘
-
-    Add a value body here, or put hosted functions in a platform type mod so
-    they are published through the host boundary.
-
+~~~clojure
+(reports
+	(report
+		(severity runtime_error)
+		(title "Exposed But Not Defined")
+		(region (start 7 16) (end 7 50))
+		(headline
+			(reflow "The mod header says that ")
+			(annotated symbol-unqualified "processString")
+			(reflow " is exposed, but it is not defined anywhere in this mod."))
+		(document
+			(source-region (file "platform_str.md") (start 7 16) (end 7 50) (annotation error) (line-text "    provides { \"roc_processString\": processString }"))
+			(reflow "You can fix this by either defining ")
+			(annotated symbol-unqualified "processString")
+			(reflow " in this mod, or by removing it from the list of exposed values.")))
+	(report
+		(severity warning)
+		(title "Declaration Has No Value")
+		(region (start 9 1) (end 9 27))
+		(headline
+			(reflow "This declaration has a type annotation but no implementation."))
+		(document
+			(source-region (file "platform_str.md") (start 9 1) (end 9 27) (annotation error) (line-text "processString : Str -> Str"))
+			(line-break)
+			(line-break)
+			(reflow "Add a value body here, or put hosted functions in a platform type mod so they are published through the host boundary."))))
+~~~
 # TOKENS
 ~~~zig
 KwPlatform,StringStart,StringPart,StringEnd,

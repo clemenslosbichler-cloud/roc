@@ -21,38 +21,33 @@ Decode(a) : a
 WHERE CLAUSE NOT ALLOWED IN TYPE DECLARATION - where_clauses_7.md:1:1:8:19
 WHERE CLAUSE NOT ALLOWED IN TYPE DECLARATION - where_clauses_7.md:10:1:11:34
 # PROBLEMS
-
-┌──────────────────────────────────────────────┐
-│ WHERE CLAUSE NOT ALLOWED IN TYPE DECLARATION ├─ You cannot define a ────────┐
-└┬─────────────────────────────────────────────┘  `where` clause inside a     │
- │                                                type declaration.           │
- │                                                                            │
- │  Hash(a, hasher) # After header                                            │
- │      : # After colon                                                       │
- │          a # After var                                                     │
- │              where [ # After where                                         │
- │                  a.hash : hasher # After method                            │
- │                      -> # After arrow                                      │
- │                          hasher, # After first clause                      │
- │                  hasher.Hasher]                                            │
- │                                                                            │
- └──────────────────────────────────────────────────── where_clauses_7.md:1:1 ┘
-
-    You're attempting do this here:
-
-
-┌──────────────────────────────────────────────┐
-│ WHERE CLAUSE NOT ALLOWED IN TYPE DECLARATION ├─ You cannot define a ────────┐
-└┬─────────────────────────────────────────────┘  `where` clause inside a     │
- │                                                type declaration.           │
- │                                                                            │
- │  Decode(a) : a                                                             │
- │      where [a.decode : List(U8) -> a]                                      │
- │                                                                            │
- └─────────────────────────────────────────────────── where_clauses_7.md:10:1 ┘
-
-    You're attempting do this here:
-
+~~~clojure
+(reports
+	(report
+		(severity runtime_error)
+		(title "Where Clause Not Allowed In Type Declaration")
+		(region (start 1 1) (end 8 19))
+		(headline
+			(text "You cannot define a ")
+			(annotated code "where")
+			(reflow " clause inside a type declaration."))
+		(document
+			(reflow "You're attempting do this here:")
+			(line-break)
+			(source-region (file "where_clauses_7.md") (start 1 1) (end 8 19) (annotation error) (line-text "Hash(a, hasher) # After header\n\t: # After colon\n\t\ta # After var\n\t\t\twhere [ # After where\n\t\t\t\ta.hash : hasher # After method\n\t\t\t\t\t-> # After arrow\n\t\t\t\t\t\thasher, # After first clause\n\t\t\t\thasher.Hasher]"))))
+	(report
+		(severity runtime_error)
+		(title "Where Clause Not Allowed In Type Declaration")
+		(region (start 10 1) (end 11 34))
+		(headline
+			(text "You cannot define a ")
+			(annotated code "where")
+			(reflow " clause inside a type declaration."))
+		(document
+			(reflow "You're attempting do this here:")
+			(line-break)
+			(source-region (file "where_clauses_7.md") (start 10 1) (end 11 34) (annotation error) (line-text "Decode(a) : a\n\twhere [a.decode : List(U8) -> a]")))))
+~~~
 # TOKENS
 ~~~zig
 UpperIdent,NoSpaceOpenRound,LowerIdent,Comma,LowerIdent,CloseRound,

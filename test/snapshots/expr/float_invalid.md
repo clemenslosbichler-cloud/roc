@@ -10,16 +10,17 @@ type=expr
 # EXPECTED
 INVALID TUPLE ACCESS - float_invalid.md:1:1:1:8
 # PROBLEMS
-
-┌──────────────────────┐
-│ INVALID TUPLE ACCESS ├─ This value is not a tuple, so it has no .15 ────────┐
-└┬─────────────────────┘  element.                                            │
- │                                                                            │
- │  3.14.15                                                                   │
- │  ‾‾‾‾‾‾‾                                                                   │
- └────────────────────────────────────────────────────── float_invalid.md:1:1 ┘
-
-
+~~~clojure
+(reports
+	(report
+		(severity runtime_error)
+		(title "Invalid Tuple Access")
+		(region (start 1 1) (end 1 8))
+		(headline
+			(reflow "This value is not a tuple, so it has no .15 element."))
+		(document
+			(source-region (file "float_invalid.md") (start 1 1) (end 1 8) (annotation error) (line-text "3.14.15")))))
+~~~
 # TOKENS
 ~~~zig
 Float,NoSpaceDotInt,

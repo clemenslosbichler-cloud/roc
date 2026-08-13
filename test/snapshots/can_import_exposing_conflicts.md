@@ -18,21 +18,25 @@ main = {
 # EXPECTED
 DUPLICATE DEFINITION - can_import_exposing_conflicts.md:1:1:1:34
 # PROBLEMS
-
-┌──────────────────────┐
-│ DUPLICATE DEFINITION ├─ The name `Json` is being redeclared here. ──────────┐
-└┬─────────────────────┘                                                      │
- │                                                                            │
- │  import json.Json exposing [parse]                                         │
- │  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾                                         │
- └────────────────────────────────────── can_import_exposing_conflicts.md:1:1 ┘
-
-    In this scope, `Json` was already defined here:
-      ┌───────────────────────────────────────────────────────────────────────┐
-    1 │  import json.Json exposing [parse]                                    │
-      │  ‾                                                                    │
-      └───────────────────────────────── can_import_exposing_conflicts.md:1:1 ┘
-
+~~~clojure
+(reports
+	(report
+		(severity warning)
+		(title "Duplicate Definition")
+		(region (start 1 1) (end 1 34))
+		(headline
+			(reflow "The name ")
+			(annotated symbol-unqualified "Json")
+			(reflow " is being redeclared here."))
+		(document
+			(source-region (file "can_import_exposing_conflicts.md") (start 1 1) (end 1 34) (annotation error) (line-text "import json.Json exposing [parse]"))
+			(line-break)
+			(reflow "In this scope, ")
+			(annotated symbol-unqualified "Json")
+			(reflow " was already defined here:")
+			(line-break)
+			(source-region (file "can_import_exposing_conflicts.md") (start 1 1) (end 1 1) (annotation dim) (line-text "import json.Json exposing [parse]")))))
+~~~
 # TOKENS
 ~~~zig
 KwImport,LowerIdent,NoSpaceDotUpperIdent,KwExposing,OpenSquare,LowerIdent,CloseSquare,
