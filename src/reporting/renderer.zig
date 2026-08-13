@@ -23,7 +23,7 @@ pub const ReportingConfig = @import("config.zig").ReportingConfig;
 /// Makes a file path relative for error reporting.
 /// For snapshot files, returns just the filename.
 /// For other files, returns the original path.
-fn sanitisePathForSnapshots(path: []const u8) []const u8 {
+pub fn sanitisePathForSnapshots(path: []const u8) []const u8 {
 
     // Check if this is a snapshot file (contains /snapshots/ or \snapshots\)
     if (std.mem.find(u8, path, "/snapshots/") != null or
