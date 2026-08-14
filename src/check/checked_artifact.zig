@@ -9848,6 +9848,11 @@ pub const CheckedExprData = union(enum) {
     },
     record: struct {
         fields: []const CheckedRecordExprField,
+        /// Fields unset (`name: _`) at this construction/update site, by
+        /// label; name-only, no value expression (design.md "In Progress:
+        /// Unsetting an Optional Field"). Lowering routes each to the
+        /// optional slot's Missing construction.
+        unsets: []const canonical.RecordFieldLabelId,
         ext: ?CheckedExprId,
     },
     empty_record,
@@ -10009,6 +10014,7 @@ pub const StoredCheckedExprData = union(enum) {
     },
     record: struct {
         fields: CheckedBodyRange,
+        unsets: CheckedBodyRange,
         ext: ?CheckedExprId,
     },
     empty_record,
@@ -10258,6 +10264,7 @@ fn reconstructCheckedExprData(pool_owner: anytype, stored: StoredCheckedExprData
         } },
         .record => |r| .{ .record = .{
             .fields = pool_owner.recordExprFieldPool()[r.fields.start .. r.fields.start + r.fields.len],
+            .unsets = pool_owner.recordUnsetLabelPool()[r.unsets.start .. r.unsets.start + r.unsets.len],
             .ext = r.ext,
         } },
         .block => |b| .{ .block = .{
@@ -10476,6 +10483,7 @@ pub const CheckedBodyStoreView = struct {
     statement_id_pool: []const CheckedStatementId = &.{},
     pattern_binder_id_pool: []const PatternBinderId = &.{},
     record_expr_field_pool: []const CheckedRecordExprField = &.{},
+    record_unset_label_pool: []const canonical.RecordFieldLabelId = &.{},
     field_access_segment_pool: []const CheckedFieldAccessSegment = &.{},
     if_branch_pool: []const CheckedIfBranch = &.{},
     match_branch_pool: []const CheckedMatchBranch = &.{},
@@ -10515,6 +10523,10 @@ pub const CheckedBodyStoreView = struct {
     }
     pub fn recordExprFieldPool(self: CheckedBodyStoreView) []const CheckedRecordExprField {
         return self.record_expr_field_pool;
+    }
+
+    pub fn recordUnsetLabelPool(self: CheckedBodyStoreView) []const canonical.RecordFieldLabelId {
+        return self.record_unset_label_pool;
     }
     pub fn fieldAccessSegmentPool(self: CheckedBodyStoreView) []const CheckedFieldAccessSegment {
         return self.field_access_segment_pool;
@@ -11173,6 +11185,7 @@ pub const CheckedBodyStore = struct {
     pattern_binder_id_pool: std.ArrayList(PatternBinderId) = .empty,
     /// Flat pool of record expression fields backing record payloads.
     record_expr_field_pool: std.ArrayList(CheckedRecordExprField) = .empty,
+    record_unset_label_pool: std.ArrayList(canonical.RecordFieldLabelId) = .empty,
     /// Flat pool of checked field-access segments backing field-access paths.
     field_access_segment_pool: std.ArrayList(CheckedFieldAccessSegment) = .empty,
     /// Flat pool of if-branches backing if_ payloads.
@@ -11558,6 +11571,7 @@ pub const CheckedBodyStore = struct {
             .statement_id_pool = self.statement_id_pool.items,
             .pattern_binder_id_pool = self.pattern_binder_id_pool.items,
             .record_expr_field_pool = self.record_expr_field_pool.items,
+            .record_unset_label_pool = self.record_unset_label_pool.items,
             .field_access_segment_pool = self.field_access_segment_pool.items,
             .if_branch_pool = self.if_branch_pool.items,
             .match_branch_pool = self.match_branch_pool.items,
@@ -11614,6 +11628,10 @@ pub const CheckedBodyStore = struct {
     pub fn recordExprFieldPool(self: *const CheckedBodyStore) []const CheckedRecordExprField {
         return self.record_expr_field_pool.items;
     }
+
+    pub fn recordUnsetLabelPool(self: *const CheckedBodyStore) []const canonical.RecordFieldLabelId {
+        return self.record_unset_label_pool.items;
+    }
     pub fn fieldAccessSegmentPool(self: *const CheckedBodyStore) []const CheckedFieldAccessSegment {
         return self.field_access_segment_pool.items;
     }
@@ -11660,6 +11678,10 @@ pub const CheckedBodyStore = struct {
 
     fn appendRecordExprFields(self: *CheckedBodyStore, allocator: Allocator, fields: []const CheckedRecordExprField) Allocator.Error!CheckedBodyRange {
         return artifact_serialize.appendSpan(CheckedBodyRange, CheckedRecordExprField, &self.record_expr_field_pool, allocator, fields);
+    }
+
+    fn appendRecordUnsetLabels(self: *CheckedBodyStore, allocator: Allocator, labels: []const canonical.RecordFieldLabelId) Allocator.Error!CheckedBodyRange {
+        return artifact_serialize.appendSpan(CheckedBodyRange, canonical.RecordFieldLabelId, &self.record_unset_label_pool, allocator, labels);
     }
 
     fn appendFieldAccessSegments(self: *CheckedBodyStore, allocator: Allocator, segments: []const CheckedFieldAccessSegment) Allocator.Error!CheckedBodyRange {
@@ -11734,6 +11756,7 @@ pub const CheckedBodyStore = struct {
             } },
             .record => |r| .{ .record = .{
                 .fields = try self.appendRecordExprFields(allocator, r.fields),
+                .unsets = try self.appendRecordUnsetLabels(allocator, r.unsets),
                 .ext = r.ext,
             } },
             .block => |b| .{ .block = .{
@@ -12263,6 +12286,7 @@ pub const CheckedBodyStore = struct {
             self.statement_id_pool.deinit(allocator);
             self.pattern_binder_id_pool.deinit(allocator);
             self.record_expr_field_pool.deinit(allocator);
+            self.record_unset_label_pool.deinit(allocator);
             self.field_access_segment_pool.deinit(allocator);
             self.default_exprs.deinit(allocator);
             self.record_omitted_defaults.deinit(allocator);
@@ -12298,6 +12322,7 @@ pub const CheckedBodyStore = struct {
         statement_id_pool: SerializedSlice(CheckedStatementId) = .{},
         pattern_binder_id_pool: SerializedSlice(PatternBinderId) = .{},
         record_expr_field_pool: SerializedSlice(CheckedRecordExprField) = .{},
+        record_unset_label_pool: SerializedSlice(canonical.RecordFieldLabelId) = .{},
         field_access_segment_pool: SerializedSlice(CheckedFieldAccessSegment) = .{},
         if_branch_pool: SerializedSlice(CheckedIfBranch) = .{},
         match_branch_pool: SerializedSlice(CheckedMatchBranch) = .{},
@@ -12313,9 +12338,9 @@ pub const CheckedBodyStore = struct {
         record_omitted_defaults: SerializedSlice(CheckedRecordOmittedDefault) = .{},
 
         comptime {
-            // 24 SerializedSlice fields → 24 base-pointer fixups, independent of
+            // 25 SerializedSlice fields → 25 base-pointer fixups, independent of
             // stored data size.
-            std.debug.assert(artifact_serialize.relocatablePointerCount(Serialized) == 24);
+            std.debug.assert(artifact_serialize.relocatablePointerCount(Serialized) == 25);
         }
 
         const Serde = artifact_serialize.SliceStoreSerde(CheckedBodyStore, @This());
@@ -13472,6 +13497,7 @@ const CheckedBodyPayloadCopier = struct {
             } },
             .e_record => |record| .{ .record = .{
                 .fields = try self.copyRecordFields(record.fields),
+                .unsets = try self.copyUnsetFieldLabels(record.unsets),
                 .ext = if (record.ext) |ext| self.checkedExpr(ext) else null,
             } },
             .e_empty_record => .empty_record,
@@ -13930,6 +13956,17 @@ const CheckedBodyPayloadCopier = struct {
                 .label = try self.names.internRecordFieldIdent(self.module.identStoreConst(), field.name),
                 .value = self.checkedExpr(field.value),
             };
+        }
+        return out;
+    }
+
+    fn copyUnsetFieldLabels(self: *@This(), span: CIR.UnsetField.Span) Allocator.Error![]const canonical.RecordFieldLabelId {
+        const source = self.module.sliceUnsetFields(span);
+        if (source.len == 0) return &.{};
+        const out = try self.allocator.alloc(canonical.RecordFieldLabelId, source.len);
+        for (source, 0..) |field_idx, i| {
+            const field = self.module.getUnsetField(field_idx);
+            out[i] = try self.names.internRecordFieldIdent(self.module.identStoreConst(), field.name);
         }
         return out;
     }
@@ -29011,8 +29048,9 @@ pub const CheckedModuleArtifact = struct {
             // `proc_bases`; `checked_types` includes its `var_names` interner = 3).
             // POD inline `key`/`module_identity` contribute 0. Fixed at compile time,
             // independent of stored data size. The optional-field body tables
-            // add three pointers beyond the current-main count.
-            std.debug.assert(artifact_serialize.relocatablePointerCount(Serialized) == 212);
+            // add three pointers beyond the current-main count, and the
+            // record-unset label pool one more.
+            std.debug.assert(artifact_serialize.relocatablePointerCount(Serialized) == 213);
         }
 
         /// Append every sub-store's bytes to `writer` in field order, recording
@@ -29195,7 +29233,10 @@ pub const CheckedModuleArtifact = struct {
     // (`CheckedProcedureBody.unimplemented` and
     // `ConstTemplateState.unimplemented`) instead of pointing at a body the
     // declaration never had.
-    const serialized_layout_version: u32 = 68;
+    // Version 69 carries unset (`name: _`) field labels on checked record
+    // expressions (`record_unset_label_pool`, design.md "In Progress:
+    // Unsetting an Optional Field").
+    const serialized_layout_version: u32 = 69;
 
     /// Comptime fingerprint of `Serialized`'s layout, mirroring
     /// `cache_module.MODULE_ENV_VERSION_HASH`. It is appended to the baked builtin
@@ -35306,7 +35347,7 @@ test "checked inspect evaluation elision is producer-recorded for exact callable
     const call_args = [_]CheckedExprId{};
     const exprs = [_]CheckedExpr{
         .{ .id = testIndexId(CheckedExprId, 0), .ty = testIndexId(CheckedTypeId, 0), .source_region = base.Region.zero(), .data = .{ .lambda = .{ .args = &.{}, .body = testIndexId(CheckedExprId, 0) } } },
-        .{ .id = @enumFromInt(1), .ty = testIndexId(CheckedTypeId, 0), .source_region = base.Region.zero(), .data = .{ .record = .{ .fields = &record_fields, .ext = null } } },
+        .{ .id = @enumFromInt(1), .ty = testIndexId(CheckedTypeId, 0), .source_region = base.Region.zero(), .data = .{ .record = .{ .fields = &record_fields, .unsets = &.{}, .ext = null } } },
         .{ .id = @enumFromInt(2), .ty = testIndexId(CheckedTypeId, 0), .source_region = base.Region.zero(), .data = .{ .field_access = .{ .receiver = @enumFromInt(1), .segments = &access_segments } } },
         .{ .id = @enumFromInt(3), .ty = testIndexId(CheckedTypeId, 0), .source_region = base.Region.zero(), .data = .{ .block = .{ .statements = &block_statements, .final_expr = testIndexId(CheckedExprId, 0) } } },
         .{ .id = @enumFromInt(4), .ty = testIndexId(CheckedTypeId, 0), .source_region = base.Region.zero(), .data = .{ .call = .{ .func = testIndexId(CheckedExprId, 0), .args = &call_args, .called_via = .apply, .source_fn_ty_payload = testIndexId(CheckedTypeId, 0) } } },
@@ -35348,8 +35389,8 @@ test "SERIALIZED_VERSION_HASH golden value" {
     // change, bump `serialized_layout_version` and replace the golden bytes below with
     // the ones this assertion prints.
     const golden: [32]u8 = .{
-        0x6C, 0x4D, 0x36, 0xCF, 0xA6, 0xAF, 0x27, 0xB3, 0x63, 0x43, 0x1E, 0xFC, 0xBE, 0x40, 0xB2, 0xBF,
-        0x23, 0xA3, 0x3B, 0xF0, 0x37, 0xCD, 0x6D, 0x5A, 0x45, 0xBC, 0xDD, 0xEB, 0x9D, 0x8F, 0x04, 0xDF,
+        0x22, 0x75, 0x72, 0x5A, 0x0B, 0x17, 0xBB, 0x28, 0xAA, 0x55, 0x6D, 0x36, 0x42, 0xA9, 0x9F, 0x59,
+        0xC0, 0x9B, 0xB9, 0x37, 0xF6, 0x54, 0xD3, 0x97, 0xEC, 0xCB, 0xCA, 0x7A, 0x4D, 0xA6, 0xA6, 0x7E,
     };
     try std.testing.expectEqualSlices(u8, &golden, &CheckedModuleArtifact.SERIALIZED_VERSION_HASH);
 }
