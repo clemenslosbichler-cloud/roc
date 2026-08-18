@@ -29278,7 +29278,12 @@ pub const CheckedModuleArtifact = struct {
     // (`NestedProcSiteOwner`): default expressions belong to no procedure
     // template, so their sites carry the module's default-expression root set
     // as owner (design.md "Defaulted Fields").
-    const serialized_layout_version: u32 = 71;
+    // Version 72 adds the `default_root` qualifier to stored nested function
+    // references (`ConstStore.FnDef.nested`): a compile-time function value
+    // whose site lives inside a defaulted-field expression names the
+    // declaring module's content identity so const-store restore resolves
+    // the default-root site (design.md "Defaulted Fields").
+    const serialized_layout_version: u32 = 72;
 
     /// Comptime fingerprint of `Serialized`'s layout, mirroring
     /// `cache_module.MODULE_ENV_VERSION_HASH`. It is appended to the baked builtin
@@ -35444,8 +35449,8 @@ test "SERIALIZED_VERSION_HASH golden value" {
     // change, bump `serialized_layout_version` and replace the golden bytes below with
     // the ones this assertion prints.
     const golden: [32]u8 = .{
-        0x90, 0xDC, 0x7F, 0x69, 0x21, 0x8F, 0x15, 0x26, 0x6B, 0x9A, 0x8A, 0xCC, 0xEA, 0x54, 0xCA, 0x55,
-        0xFD, 0xC5, 0x45, 0x9B, 0x64, 0x64, 0x2A, 0x68, 0x0A, 0x77, 0x48, 0x7C, 0xD9, 0x1D, 0x1A, 0xA2,
+        0xC4, 0xD5, 0x6A, 0x9F, 0x33, 0x83, 0x8C, 0x97, 0x8C, 0x97, 0x40, 0x03, 0xC4, 0x96, 0x60, 0x74,
+        0x65, 0x59, 0xF6, 0x54, 0x1F, 0x30, 0x56, 0x45, 0x8D, 0x16, 0x89, 0xFC, 0x01, 0x6E, 0x0B, 0xB9,
     };
     try std.testing.expectEqualSlices(u8, &golden, &CheckedModuleArtifact.SERIALIZED_VERSION_HASH);
 }
